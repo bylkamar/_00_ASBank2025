@@ -1,0 +1,101 @@
+@startuml
+class com.iut.banque.modele.CompteAvecDecouvert {
+- double decouvertAutorise
++ double getDecouvertAutorise()
++ void setDecouverAutorise(double)
++ void debiter(double)
++ String toString()
+}
+
+
+abstract class com.iut.banque.modele.Utilisateur {
+- String userId
+- String userPwd
+- String nom
+- String prenom
+- String adresse
+- boolean male
++ String getNom()
++ void setNom(String)
++ String getPrenom()
++ void setPrenom(String)
++ String getAdresse()
++ void setAdresse(String)
++ boolean isMale()
++ void setMale(boolean)
++ String getUserId()
++ void setUserId(String)
++ String getUserPwd()
++ void setUserPwd(String)
++ String toString()
+}
+
+
+class com.iut.banque.modele.Client {
+- String numeroClient
+- Map<String,Compte> accounts
++ void setUserId(String)
++ String getNumeroClient()
++ void setNumeroClient(String)
++ String toString()
++ String getIdentity()
++ Map<String,Compte> getAccounts()
++ void setAccounts(Map<String,Compte>)
++ void addAccount(Compte)
++ {static} boolean checkFormatUserIdClient(String)
++ {static} boolean checkFormatNumeroClient(String)
++ boolean possedeComptesADecouvert()
++ Map<String,Compte> getComptesAvecSoldeNonNul()
+}
+
+
+abstract class com.iut.banque.modele.Compte {
+# String numeroCompte
+# double solde
+# Client owner
++ double getSolde()
+- void setSolde(double)
++ String getNumeroCompte()
++ Client getOwner()
+- void setNumeroCompte(String)
++ {abstract}void debiter(double)
++ void crediter(double)
++ String getClassName()
++ String toString()
++ {static} boolean checkFormatNumeroCompte(String)
+}
+
+
+class com.iut.banque.modele.Banque {
+- Map<String,Client> clients
+- Map<String,Gestionnaire> gestionnaires
+- Map<String,Compte> accounts
++ Map<String,Client> getClients()
++ void setClients(Map<String,Client>)
++ Map<String,Gestionnaire> getGestionnaires()
++ void setGestionnaires(Map<String,Gestionnaire>)
++ Map<String,Compte> getAccounts()
++ void setAccounts(Map<String,Compte>)
++ void debiter(Compte,double)
++ void crediter(Compte,double)
++ void deleteUser(String)
++ void changeDecouvert(CompteAvecDecouvert,double)
+}
+
+
+class com.iut.banque.modele.CompteSansDecouvert {
++ void debiter(double)
++ String toString()
+}
+
+class com.iut.banque.modele.Gestionnaire {
++ String toString()
+}
+
+
+
+com.iut.banque.modele.Compte <|-- com.iut.banque.modele.CompteAvecDecouvert
+com.iut.banque.modele.Utilisateur <|-- com.iut.banque.modele.Client
+com.iut.banque.modele.Compte <|-- com.iut.banque.modele.CompteSansDecouvert
+com.iut.banque.modele.Utilisateur <|-- com.iut.banque.modele.Gestionnaire
+@enduml

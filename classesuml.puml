@@ -1,0 +1,65 @@
+@startuml
+class com.iut.banque.test.modele.TestsCompte {
+- Compte compte
++ void setUp()
++ void testCrediterCompte()
++ void testCrediterCompteMontantNegatif()
++ void testConstruireCompteAvecFormatNumeroCompteIncorrect()
++ void testMethodeCheckFormatNumeroCompteCorrect()
++ void testMethodeCheckFormatNumeroCompteAvecUneSeuleLettreAuDebut()
++ void testMethodeCheckFormatNumeroCompteAucuneLettreAuDebut()
++ void testMethodeCheckFormatNumeroCompteAvecTroisLettresAuDebut()
++ void testMethodeCheckFormatNumeroCompteAvecLettresAuMillieu()
++ void testMethodeCheckFormatNumeroCompteAvecPlusDeChiffresQueAttendu()
++ void testMethodeCheckFormatNumeroCompteAvecMoinsDeChiffresQueAttendu()
++ void testMethodeCheckFormatNumeroCompteAvecLettresALaFin()
+}
+
+
+class com.iut.banque.test.modele.TestsClient {
++ void testMethodeCheckFormatUserIdClientCorrect()
++ void testMethodeCheckFormatUserIdClientCommencantParUnChiffre()
++ void testMethodeCheckFormatUserIdClientCommencantParPlusieursLettres()
++ void testMethodeCheckFormatUserIdClientSansPointSeparateur()
++ void testMethodeCheckFormatUserIdClientChaineVide()
++ void testMethodeCheckFormatUserIdClientSansLettresApresLePointSeparateur()
++ void testMethodeCheckFormatUserIdClientAvecUneSeuleLettreApresLePointSeparateur()
++ void testMethodeCheckFormatUserIdClientAvecCaractereSpecial()
++ void testMethodeCheckFormatUserIdClientAvecTrailingZeros()
++ void testMethodeCheckFormatUserIdClientAvecPlusieursPointsSeparateurs()
++ void testMethodeCheckFormatNumeroClientCorrect()
++ void testMethodeCheckFormatNumeroClientAvecLettre()
++ void testMethodeCheckFormatNumeroClientAvecCaractereSpecial()
++ void testMethodeCheckFormatNumeroClientAvecMoinsDeNeufChiffres()
++ void testMethodeCheckFormatNumeroClientAvecPlusDeDixChiffres()
++ void testMethodePossedeComptesADecouvertPourClientAvecQueDesComptesSansDecouvert()
++ void testMethodePossedeComptesADecouvertPourClientSansComptes()
++ void testMethodePossedeComptesADecouvertPourClientAvecUnCompteADecouvertParmisPlusieursTypesDeComptes()
++ void testMethodePossedeComptesADecouvertPourClientAvecPlusieursComptesADecouvertParmisPlusieursTypesDeComptes()
++ void testMethodePossedeComptesADecouvertPourClientAvecUnUniqueCompteADecouvert()
++ void testMethodeGetCompteAvecSoldeNonNulAvecDeuxComptesAvecSoldeNul()
++ void testMethodeGetCompteAvecSoldeNonNulAvecUnCompteSansDecouvertAvecSoldeNonNul()
++ void testMethodeGetCompteAvecSoldeNonNulAvecUnCompteAvecDecouvertAvecSoldeNonNul()
+}
+
+class com.iut.banque.test.modele.TestsCompteSansDecouvert {
+- CompteSansDecouvert compte
++ void setUp()
++ void testGetClassNameSansDecouvert()
++ void testCrediterCompteMontantNegatif()
++ void testDebiterCompteAvecDecouvertValeurPossible()
++ void testDebiterCompteAvecDecouvertValeurImpossible()
+}
+
+
+class com.iut.banque.test.modele.TestsCompteAvecDecouvert {
+- CompteAvecDecouvert compte
++ void setUp()
++ void testGetClassNameAvecDecouvert()
++ void testCrediterCompteMontantNegatif()
++ void testDebiterCompteAvecDecouvertValeurPossible()
++ void testDebiterCompteAvecDecouvertValeurImpossible()
+}
+
+
+@enduml
